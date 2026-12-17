@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://dy41i45qeeye4"]
+
+[ext_resource type="Texture2D" uid="uid://gsc7dyr6ehvd" path="res://assets/background.png" id="1_e05a3"]
+[ext_resource type="Script" uid="uid://2wc6fwy5vnan" path="res://scenes/arena.gd" id="2_olpmc"]
+[ext_resource type="Script" uid="uid://dh1410bvtp4qj" path="res://scenes/player_left.gd" id="2_wl4x5"]
+[ext_resource type="Script" uid="uid://kjlyubirb4on" path="res://scenes/player_right.gd" id="4_7ft05"]
+[ext_resource type="Script" uid="uid://pxat0lyce4hb" path="res://scenes/ball.gd" id="4_xdvfk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ywjs"]
+size = Vector2(20, 150)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xdvfk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4usue"]
+size = Vector2(1600, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mf2n4"]
+size = Vector2(24, 720)
+
+[node name="Arena" type="Sprite2D" unique_id=434696432]
+texture_filter = 1
+texture = ExtResource("1_e05a3")
+centered = false
+script = ExtResource("2_olpmc")
+
+[node name="PlayerLeft" type="StaticBody2D" parent="." unique_id=625190956]
+position = Vector2(50, 360)
+script = ExtResource("2_wl4x5")
+
+[node name="ColorRect" type="ColorRect" parent="PlayerLeft" unique_id=550629870]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_right = 20.0
+offset_bottom = 75.0
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerLeft" unique_id=97826109]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_6ywjs")
+
+[node name="PlayerRight" type="StaticBody2D" parent="." unique_id=1635503301]
+position = Vector2(1550, 360)
+script = ExtResource("4_7ft05")
+
+[node name="ColorRect" type="ColorRect" parent="PlayerRight" unique_id=2016692203]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -75.0
+offset_bottom = 75.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerRight" unique_id=727313040]
+position = Vector2(-10, 0)
+shape = SubResource("RectangleShape2D_6ywjs")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=1051748902]
+position = Vector2(800, 360)
+collision_mask = 3
+script = ExtResource("4_xdvfk")
+
+[node name="ColorRect" type="ColorRect" parent="Ball" unique_id=1054382877]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1937952903]
+shape = SubResource("CircleShape2D_xdvfk")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=657198488]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="Borders" unique_id=912449463]
+position = Vector2(800, -12)
+shape = SubResource("RectangleShape2D_4usue")
+
+[node name="Bottom" type="CollisionShape2D" parent="Borders" unique_id=760065623]
+position = Vector2(800, 732)
+shape = SubResource("RectangleShape2D_4usue")
+
+[node name="ScoreLeft" type="Area2D" parent="." unique_id=693351723]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreLeft" unique_id=1753916332]
+position = Vector2(-12, 360)
+shape = SubResource("RectangleShape2D_mf2n4")
+
+[node name="ScoreRight" type="Area2D" parent="." unique_id=1372443852]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreRight" unique_id=1987327718]
+position = Vector2(1612, 360)
+shape = SubResource("RectangleShape2D_mf2n4")
+
+[node name="ScoreLeftLabel" type="Label" parent="." unique_id=589809131]
+offset_left = 704.0
+offset_right = 768.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreRightLabel" type="Label" parent="." unique_id=1151977829]
+offset_left = 832.0
+offset_right = 896.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="ScoreLeft" to="." method="_on_score_left_body_entered"]
+[connection signal="body_entered" from="ScoreRight" to="." method="_on_score_right_body_entered"]
